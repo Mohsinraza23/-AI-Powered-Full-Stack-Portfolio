@@ -61,12 +61,13 @@ Defines the **architecture and structure** of the portfolio.
 project_name: "AI-Powered Full-Stack Portfolio"
 
 objective:
-    Build a clean, fast, professional developer portfolio enhanced with an AI agent.
-    Keep generation lightweight, secure, and production-ready.
+    Build a professional, fast, secure, and AI-enhanced developer portfolio.
+    Keep generation lightweight and production-ready.
+    Enable full automation with minimal manual commands.
 
 owner:
     name: Mohsin Raza
-    title: Full Stack Developer & AI Engineer
+    role: Full Stack Developer & AI Engineer
     profile_image: "profile.jpg"
     logo: "logo.svg"
 
@@ -78,7 +79,7 @@ frontend:
         style: minimal, modern, professional
         responsiveness: true
         animations: subtle only
-        accessibility: standard
+        accessibility: WCAG 2.1 AA
         seo: enabled
 
 backend:
@@ -86,15 +87,18 @@ backend:
     responsibilities:
         - Serve portfolio data
         - Handle contact form
-        - Connect AI agent
-    storage: JSON (extensible to SQLite)
+        - Integrate AI agent
+    storage: JSON (upgradeable to SQLite)
+    security:
+        api_keys: from environment variables only
 
 agent:
     sdk: OpenAI Agent SDK
     model: Gemini 2.5 Flash
-    purpose: content generation and assistance
+    purpose: content generation, task execution, assistant
     reasoning: light
-    memory: disabled
+    memory: short-term only
+    token_policy: minimal
     security:
         secrets_from_env: true
         no_keys_in_prompts: true
@@ -107,9 +111,16 @@ sections:
     - Contact
     - Footer
 
+ui_rules:
+    text: concise, professional, readable
+    emojis: minimal
+    icons: allowed
+    images: optimized
+
 deployment:
     frontend: Vercel
     backend: Docker
+
 ```
 
 ---
@@ -125,36 +136,36 @@ global_guidelines:
     language: simple English
     verbosity: low
     token_usage: minimal
-    avoid_marketing_fluff: true
+    avoid_fluff: true
 
 section_rules:
 
     Hero:
         - Show name, role, short tagline
         - Display profile image
-        - Use at most one emoji
+        - One emoji max
         - Include one call-to-action button
 
     About:
         - Maximum 4 lines
-        - Explain expertise and focus
-        - No storytelling or filler text
+        - Focus on expertise, skills, and goals
+        - No storytelling or filler
 
     Skills:
-        - Group skills into Frontend, Backend, Tools
-        - Prefer icons or lists over sentences
+        - Grouped into Frontend, Backend, Tools
+        - Use icons or short lists
         - Keep concise
 
     Projects:
         - Exactly 3 projects
-        - For each project include:
+        - Each project:
             • title
             • one-line description
             • tech stack
             • link
 
     Contact:
-        - Simple contact form
+        - Simple form
         - Display email and LinkedIn
         - Short friendly closing line
 
@@ -163,10 +174,12 @@ section_rules:
         - Copyright text only
 
 agent_behavior:
-    - Be concise and accurate
-    - Do not exaggerate skills
+    - Be concise, accurate, and professional
+    - Never exaggerate skills or features
     - Generate clean, readable output
-    - Never request or mention API keys
+    - Do not request or mention API keys
+    - Follow Constitution + Section Rules strictly
+
 ```
 
 ---
